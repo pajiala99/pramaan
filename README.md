@@ -2,7 +2,13 @@
 
 [![ci](https://github.com/pajiala99/pramaan/actions/workflows/ci.yml/badge.svg)](https://github.com/pajiala99/pramaan/actions/workflows/ci.yml)
 
-*Pramaan (प्रमाण) = evidence / proof.* Homingo Hackathon, Agents track.
+*Pramaan (प्रमाण) = evidence / proof.* Homingo Hack Days 2026, Agents track.
+
+| | |
+|---|---|
+| **Demo video** | _link added before the deadline_ |
+| **Live app** | _optional, see [Deploy](#deploy-optional)_ |
+| **Code** | <https://github.com/pajiala99/pramaan> |
 
 Paste a job offer (message or email, plus optional company, website, recruiter email and phone).
 A Claude agent decides which checks to run and calls five tools. Every finding becomes a
@@ -22,7 +28,12 @@ four verdicts: **Likely genuine · Suspicious · Likely scam · Not enough evide
 
 ## Quick start
 
+Needs Python 3.10 or newer. No API key is needed to try it.
+
+**macOS / Linux**
+
 ```bash
+git clone https://github.com/pajiala99/pramaan.git
 cd pramaan
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -30,12 +41,38 @@ cp .env.example .env          # optional: add ANTHROPIC_API_KEY for agent mode
 streamlit run app.py
 ```
 
-Without an API key the app runs in **offline playbook mode**. The message, domain and WHOIS
-checks still work; the two web-search checks are reported as "skipped (needs Claude API)".
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/pajiala99/pramaan.git
+cd pramaan
+python -m venv .venv; .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env        # optional: add ANTHROPIC_API_KEY for agent mode
+streamlit run app.py
+```
+
+The app opens at <http://localhost:8501>. Without an API key it runs in **offline playbook
+mode**. The message, domain and WHOIS checks still work; the two web-search checks are reported
+as "skipped (needs Claude API)". You can also paste a key into the sidebar; it stays in that
+browser session only.
 
 ```bash
 pytest -q                     # 61 tests, no API key or internet needed
 ```
+
+### Try it in one minute
+
+1. In the sidebar, **Load a sample** → *Amazon 'work from home' task job*, then **Investigate**.
+   The result is **🚨 Likely scam** (rule `R1_CORROBORATED_SCAM`). Each evidence item quotes the
+   line of the offer it came from.
+2. Load *Early-stage startup internship via gmail*. The result is **⚠️ Suspicious**: there is risk,
+   but nothing that proves fraud.
+3. Load *Infosys campus offer*. The result is **✅ Likely genuine** with internet access, or
+   **❔ Not enough evidence** offline, which is the cautious answer.
+4. Open the **Tool-call trace** tab to see every call, and **Export** for a Markdown or JSON report.
+5. With an API key, switch **Mode** to *Agent*. Claude then plans the checks, and the two
+   web-search tools run too.
 
 ## The five tools
 
@@ -141,17 +178,46 @@ pramaan/
 │   ├── investigate.py      wiring: runner + tools + playbook + rules
 │   └── report.py           Markdown / JSON report
 ├── samples/                3 cases
+├── CLAUDE.md               context for AI coding sessions (status, rules, next steps)
+├── SUBMISSION.md           hackathon submission checklist and demo script
 └── tests/                  61 offline tests (scripted Claude, real SDK on a mocked API, faked network)
 ```
 
-## AI tools used
+## AI tools, models and libraries
+
+**In the product**
 
 - **Claude Opus 5.5 via the Anthropic API** (`claude-opus-5-5`) is the planning agent (client
   tool use) and the reader in the two web-search sub-calls (the server-side `web_search_20260209`
   tool). It uses adaptive thinking with `effort: medium`, plus server-side refusal fallback.
+  The model, effort and budget can be changed in `.env` (see `.env.example`).
+
+**Used to build it**
+
 - **Claude Code** (Anthropic's coding agent, also Claude Opus 5.5) helped write the code, tests and
   this README. It worked from a prompt drafted with Claude on claude.ai; every design decision
   and every file was reviewed by the author.
+
+**Libraries** (`requirements.txt`)
+
+| Library | Used for |
+|---|---|
+| [`anthropic`](https://pypi.org/project/anthropic/) | Anthropic Python SDK: the Messages API, tool use, `web_search` |
+| [`streamlit`](https://streamlit.io) | The web UI and its live trace |
+| [`tldextract`](https://pypi.org/project/tldextract/) | Splitting domains with the Public Suffix List (`amaz0n-careers.co.in` → `amaz0n-careers`) |
+| [`python-dotenv`](https://pypi.org/project/python-dotenv/) | Reading settings from `.env` |
+| [`pytest`](https://pytest.org) | The 61 offline tests |
+
+**Public services** (no key needed): [RDAP](https://about.rdap.org) through `rdap.org` for domain
+registration dates, and a TLS handshake to check HTTPS.
+
+## Deploy (optional)
+
+The app runs as is on [Streamlit Community Cloud](https://streamlit.io/cloud): sign in with
+GitHub, choose **Create app**, pick `pajiala99/pramaan`, branch `main` and main file `app.py`,
+then **Deploy**. Without a secret it runs in offline playbook mode. For agent mode, add
+`ANTHROPIC_API_KEY = "sk-ant-..."` under **Advanced settings → Secrets**. Keep in mind that every
+visitor's run then spends credits from that key.
 
 ## Limitations
 
