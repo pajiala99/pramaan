@@ -60,6 +60,9 @@ Done:
 - README: clone + run steps for macOS/Linux and Windows, a one-minute demo path, and the AI
   models, tools and libraries used.
 - The repo is public.
+- `requirements.txt` pins the direct dependencies to tested versions. Streamlit has two pins:
+  1.68.0 on Python 3.11+, and 1.65.0 on 3.10, because 1.66 and later need 3.11. Don't unpin it
+  before the deadline.
 
 Still to do (owner: the captain, by hand):
 - [ ] Record the demo video (script in `SUBMISSION.md`), upload it as *Unlisted* on YouTube or
