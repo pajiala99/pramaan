@@ -1,8 +1,13 @@
-# Pinned to the versions the 61 tests pass with (Windows, Python 3.13, and CI on 3.10 and 3.13),
-# so an install on judging day gets what was tested.
+# Pinned to the versions the tests pass with (Windows, Python 3.13, and CI on 3.10 and 3.13),
+# so an install on judging day gets what was tested. Streamlit, Starlette and Uvicorn dropped
+# Python 3.10 in their newest releases, so 3.10 gets the last release that supports it.
 anthropic==2.17.0
+starlette==1.10.0; python_version >= "3.11"
+starlette==1.7.0; python_version < "3.11"
+uvicorn==0.55.0; python_version >= "3.11"
+uvicorn==0.54.0; python_version < "3.11"
 streamlit==1.68.0; python_version >= "3.11"
-streamlit==1.65.0; python_version < "3.11"  # the last release that supports 3.10
+streamlit==1.65.0; python_version < "3.11"
 tldextract==5.4.0
 python-dotenv==1.2.4
 pytest==9.2.0

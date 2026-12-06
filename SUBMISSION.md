@@ -23,7 +23,7 @@ whether the job is on the company's official careers page, and public scam repor
 phone, email or UPI ID. Every finding becomes an evidence item with a citation, and a fixed
 rulebook, not the LLM, gives the verdict: Likely genuine, Suspicious, Likely scam or Not enough
 evidence. "Likely scam" needs evidence from two independent sources. It works offline without an
-API key using a fixed playbook, resists prompt injection in the offer, and has 61 offline tests.
+API key using a fixed playbook, resists prompt injection in the offer, and has 67 offline tests.
 ```
 
 **Repository link**
@@ -34,13 +34,13 @@ https://github.com/pajiala99/pramaan
 
 **Demo video link**: the YouTube (unlisted), Loom or Google Drive link, once recorded.
 
-**Live link** (optional): the Streamlit Cloud URL, if deployed (see README → Deploy).
+**Live link**: the Render URL once deployed (see README → Deploy). The free plan sleeps when idle, so open it a minute before judges might.
 
 ## Checklist
 
 - [x] Repository is public: <https://github.com/pajiala99/pramaan>
 - [x] README covers what it does, how to install and run it, and the AI tools, models and libraries used
-- [x] Tests pass (61) and CI is green
+- [x] Tests pass (67) and CI is green
 - [ ] Repo opens in a **private / incognito window** without signing in
 - [ ] Demo video recorded from a clean start (script below)
 - [ ] Video plays in a **private window** (YouTube: *Unlisted*, not *Private*; Drive: *Anyone with the link*)
@@ -50,21 +50,21 @@ https://github.com/pajiala99/pramaan
 
 ## Demo video script (about 2 to 3 minutes)
 
-Record from a clean start so the run is the same every time: a fresh terminal, `streamlit run app.py`,
-a new browser tab, and **Offline playbook** mode (no API key, so no network surprises). Close
+Record from a clean start so the run is the same every time: a fresh terminal, `uvicorn web.server:app --port 8000`
+(or the Render link, opened once beforehand to wake it), a new browser tab, and **Offline** mode (no API key, so no network surprises). Close
 other tabs and notifications. Use 1080p and zoom the browser to about 125%.
 
 | Time | Show | Say (roughly) |
 |---|---|---|
-| 0:00 | README top, the diagram | "Job scams in India ask freshers for a 'registration fee'. PRAMAAN is an agent that investigates an offer and shows its evidence." |
-| 0:20 | App, sidebar → sample **Amazon 'work from home'** → Investigate | "Claude plans the checks. Here it runs offline, so a fixed playbook calls the same five tools." |
+| 0:00 | Landing page (`/`), the headline and example verdict | "Job scams in India ask freshers for a 'registration fee'. PRAMAAN is an agent that investigates an offer and shows its evidence." |
+| 0:20 | **Try a scam sample** (or the app's sidebar → *Amazon 'work from home'*), the trace streaming in | "Claude plans the checks. Here it runs offline, so a fixed playbook calls the same five tools." |
 | 0:40 | Verdict **Likely scam**, rule `R1_CORROBORATED_SCAM`, risk 3 / 5 | "The verdict comes from a fixed rulebook, not the LLM. 'Likely scam' needs two independent sources: the ₹499 UPI fee in the message, plus a lookalike domain and a Gmail recruiter." |
-| 1:00 | Expand the evidence: quotes under E1, E9 | "Every item cites the exact line or lookup it came from. Low-severity items are shown but never move the verdict." |
-| 1:20 | **Tool-call trace** tab | "Every tool call, with its budget. A failed check is marked 'not checked', never counted as evidence." |
-| 1:35 | Sample **Early-stage startup internship** → Investigate → *Suspicious* | "Risky but not proven: no money asked, so it is *Suspicious*, not *Scam*." |
-| 1:55 | Sample **Infosys campus offer** → *Likely genuine* | "Official domain, registered for decades, no asks. Two trust sources give *Likely genuine*." |
+| 1:00 | The five-source strip, then the evidence cards: quotes under E1, E9 | "Every item cites the exact line or lookup it came from. Low-severity items are shown but never move the verdict." |
+| 1:20 | Scroll to the **Tool-call trace** card | "Every tool call, with its budget. A failed check is marked 'not checked', never counted as evidence." |
+| 1:35 | Sidebar → *Early-stage startup internship* → *Suspicious* | "Risky but not proven: no money asked, so it is *Suspicious*, not *Scam*." |
+| 1:55 | Sidebar → *Infosys campus offer* → *Likely genuine* | "Official domain, registered for decades, no asks. Two trust sources give *Likely genuine*." |
 | 2:10 | (If you have a key) switch to **Agent** mode, run sample 1, show the Claude lines and web-search citations in the trace | "With a key, Claude Opus 5.5 plans the calls and searches the web for the careers page and complaints. Only URLs the search really returned are accepted." |
-| 2:35 | **Export** tab, then `pytest -q` in the terminal: 61 passed | "Reports export as Markdown or JSON. 61 tests run without a key or internet, including a prompt-injection attempt." |
+| 2:35 | **Export** card, then `pytest -q` in the terminal: 67 passed | "Reports export as Markdown or JSON. 67 tests run without a key or internet, including a prompt-injection attempt." |
 
 Tips: record with OBS, the Windows Game Bar (Win+Alt+R) or Loom. Rehearse once. If a take goes
 wrong, restart from the clean start rather than editing.

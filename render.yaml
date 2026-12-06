@@ -1,0 +1,17 @@
+# Render Blueprint: New > Blueprint > pick this repo. Free plan; it sleeps after 15 minutes idle
+# and takes about a minute to wake on the next visit.
+services:
+  - type: web
+    name: pramaan
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn web.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.7"
+      # Optional. Leave it empty for offline mode; if set, every visitor's Agent-mode run spends it.
+      - key: ANTHROPIC_API_KEY
+        sync: false

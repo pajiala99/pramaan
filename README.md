@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Demo video** | _link added before the deadline_ |
-| **Live app** | _optional, see [Deploy](#deploy-optional)_ |
+| **Live app** | _being deployed on Render, see [Deploy](#deploy)_ |
 | **Code** | <https://github.com/pajiala99/pramaan> |
 
 Paste a job offer (message or email, plus optional company, website, recruiter email and phone).
@@ -22,9 +22,11 @@ four verdicts: **Likely genuine · Suspicious · Likely scam · Not enough evide
              (if Claude is unavailable: a fixed playbook calls the same tools)
 ```
 
-![PRAMAAN's verdict on sample 1: Likely scam, with the rule that fired, risk from 3 of 5 sources and each piece of evidence quoted from the offer](docs/verdict-likely-scam.jpg)
+![The Pramaan app on sample 1: the verdict Likely scam with the rule that fired, risk from 3 of 5 independent sources, the five evidence sources with their status, and each finding quoting the line of the offer it came from](docs/app-verdict.png)
 
 *Sample 1 (a fake Amazon work-from-home offer) in offline playbook mode: no API key and no Claude calls. The rulebook names the rule that fired (`R1_CORROBORATED_SCAM`), and every evidence item quotes the line of the offer it came from.*
+
+![The landing page: the headline "Check a job offer before you pay a rupee." beside an example verdict card and the five evidence sources](docs/landing.png)
 
 ## Quick start
 
@@ -38,7 +40,7 @@ cd pramaan
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env          # optional: add ANTHROPIC_API_KEY for agent mode
-streamlit run app.py
+uvicorn web.server:app --port 8000
 ```
 
 **Windows (PowerShell)**
@@ -49,28 +51,30 @@ cd pramaan
 python -m venv .venv; .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env        # optional: add ANTHROPIC_API_KEY for agent mode
-streamlit run app.py
+uvicorn web.server:app --port 8000
 ```
 
-The app opens at <http://localhost:8501>. Without an API key it runs in **offline playbook
-mode**. The message, domain and WHOIS checks still work; the two web-search checks are reported
-as "skipped (needs Claude API)". You can also paste a key into the sidebar; it stays in that
-browser session only.
+Open <http://localhost:8000> for the landing page, or <http://localhost:8000/app> for the app.
+Without an API key it runs in **offline playbook mode**. The message, domain and WHOIS checks
+still work; the two web-search checks are reported as "Needs API key". In Agent mode you can
+paste a key into the sidebar; it is sent with that one investigation and never stored.
 
 ```bash
-pytest -q                     # 61 tests, no API key or internet needed
+pytest -q                     # 67 tests, no API key or internet needed
+streamlit run app.py          # the earlier Streamlit UI still works, on http://localhost:8501
 ```
 
 ### Try it in one minute
 
-1. In the sidebar, **Load a sample** → *Amazon 'work from home' task job*, then **Investigate**.
-   The result is **🚨 Likely scam** (rule `R1_CORROBORATED_SCAM`). Each evidence item quotes the
-   line of the offer it came from.
-2. Load *Early-stage startup internship via gmail*. The result is **⚠️ Suspicious**: there is risk,
+1. On the landing page, click **Try a scam sample**, or in the app's sidebar under **Sample offers**
+   click *Amazon 'work from home' task job*. It runs at once. The result is **Likely scam** (rule
+   `R1_CORROBORATED_SCAM`), and each evidence item quotes the line of the offer it came from.
+2. Click *Early-stage startup internship via gmail*. The result is **Suspicious**: there is risk,
    but nothing that proves fraud.
-3. Load *Infosys campus offer*. The result is **✅ Likely genuine** with internet access, or
-   **❔ Not enough evidence** offline, which is the cautious answer.
-4. Open the **Tool-call trace** tab to see every call, and **Export** for a Markdown or JSON report.
+3. Click *Infosys campus offer*. The result is **Likely genuine** with internet access, or
+   **Not enough evidence** offline, which is the cautious answer.
+4. Click a source in the strip under the verdict to jump to its evidence. Scroll down for the
+   **Tool-call trace**, and use **Export** for a Markdown or JSON report.
 5. With an API key, switch **Mode** to *Agent*. Claude then plans the checks, and the two
    web-search tools run too.
 
@@ -166,7 +170,10 @@ All names, numbers and domains in the samples are illustrative, written for this
 
 ```
 pramaan/
-├── app.py                  Streamlit UI (live trace, verdict, evidence, export)
+├── web/
+│   ├── server.py           Starlette app: landing page, the app, JSON API (streams the live trace)
+│   └── static/             index.html (landing), app.html (the app), style.css
+├── app.py                  the earlier Streamlit UI (same logic, still works)
 ├── agent_core/             reusable agent core (see above)
 ├── pramaan/
 │   ├── tools/              the five tools
@@ -180,7 +187,7 @@ pramaan/
 ├── samples/                3 cases
 ├── CLAUDE.md               context for AI coding sessions (status, rules, next steps)
 ├── SUBMISSION.md           hackathon submission checklist and demo script
-└── tests/                  61 offline tests (scripted Claude, real SDK on a mocked API, faked network)
+└── tests/                  67 offline tests (scripted Claude, real SDK on a mocked API, faked network)
 ```
 
 ## AI tools, models and libraries
@@ -203,21 +210,27 @@ pramaan/
 | Library | Used for |
 |---|---|
 | [`anthropic`](https://pypi.org/project/anthropic/) | Anthropic Python SDK: the Messages API, tool use, `web_search` |
-| [`streamlit`](https://streamlit.io) | The web UI and its live trace |
+| [`starlette`](https://www.starlette.io) + [`uvicorn`](https://www.uvicorn.org) | The web server: pages, JSON API, the live trace streamed as NDJSON |
+| [`streamlit`](https://streamlit.io) | The earlier UI in `app.py` |
 | [`tldextract`](https://pypi.org/project/tldextract/) | Splitting domains with the Public Suffix List (`amaz0n-careers.co.in` → `amaz0n-careers`) |
 | [`python-dotenv`](https://pypi.org/project/python-dotenv/) | Reading settings from `.env` |
-| [`pytest`](https://pytest.org) | The 61 offline tests |
+| [`pytest`](https://pytest.org) | The 67 offline tests |
 
 **Public services** (no key needed): [RDAP](https://about.rdap.org) through `rdap.org` for domain
 registration dates, and a TLS handshake to check HTTPS.
 
-## Deploy (optional)
+## Deploy
 
-The app runs as is on [Streamlit Community Cloud](https://streamlit.io/cloud): sign in with
-GitHub, choose **Create app**, pick `pajiala99/pramaan`, branch `main` and main file `app.py`,
-then **Deploy**. Without a secret it runs in offline playbook mode. For agent mode, add
-`ANTHROPIC_API_KEY = "sk-ant-..."` under **Advanced settings → Secrets**. Keep in mind that every
-visitor's run then spends credits from that key.
+`render.yaml` deploys the web app on [Render](https://render.com)'s free plan. In the Render
+dashboard choose **New → Blueprint**, connect `pajiala99/pramaan` and click **Apply**. Render runs
+`pip install -r requirements.txt`, starts `uvicorn web.server:app`, and checks `/api/health`.
+Without a key it runs in offline mode. To enable Agent mode for every visitor, set
+`ANTHROPIC_API_KEY` in the service's **Environment** tab, but every visitor's run then spends
+that key's credits. A free service sleeps after 15 minutes idle and takes about a minute to wake.
+
+The UI's design (colours, type, components) follows the team's earlier project
+[Maryada](https://github.com/pajiala99/maryada). Fonts: Newsreader, Inter, IBM Plex Mono and
+Noto Sans Devanagari, from Google Fonts.
 
 ## Limitations
 

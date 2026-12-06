@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pramaan · check a job offer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181D'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='19' font-weight='600' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+body{font-size:15px}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+aside.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sage);border-right:1px solid var(--sage-line);display:flex;flex-direction:column;padding:20px 14px 16px}
+.side .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
+.side .brand .wordmark .dev,.side .brand .wordmark .lat{font-size:22px}
+.side .demo{font-size:13px;color:var(--ink2);border:1px solid var(--border-strong);border-radius:6px;padding:1px 8px;background:rgba(255,255,255,.5)}
+.side .newbtn{width:100%;justify-content:flex-start;margin-bottom:12px}
+.grp{font-size:13px;font-weight:500;color:var(--ink2);letter-spacing:.04em;text-transform:uppercase;padding:14px 10px 6px}
+.sidenav{display:flex;flex-direction:column;gap:1px}
+.sidenav a,.sidenav button,.sidefoot a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;color:var(--ink2);text-decoration:none;font:500 15px var(--sans);background:none;border:0;text-align:left;cursor:pointer;width:100%}
+.sidenav a:hover,.sidenav button:hover,.sidefoot a:hover{background:var(--sage-hover);color:var(--ink)}
+.sidenav [aria-current=page]{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--border)}
+.sidenav svg,.sidefoot svg{width:17px;height:17px;flex:none}
+.sidenav .smp{flex-direction:column;align-items:flex-start;gap:0;line-height:1.35;padding:8px 10px}
+.sidenav .smp small{font-size:12.5px;color:var(--ink3);font-weight:400}
+.setting{padding:4px 10px 10px}
+.setting label.l{display:block;font-size:14px;font-weight:500;color:var(--ink);margin:6px 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.55);border:1px solid var(--sage-line);border-radius:8px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:6px;padding:6px 8px;font:500 14px var(--sans);color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--border)}
+.setting input[type=password],.setting input[type=text]{width:100%;height:36px;border:1px solid var(--border-strong);border-radius:7px;padding:0 10px;font:14px var(--mono);background:var(--surface)}
+.setting input[type=range]{width:100%;accent-color:var(--btn)}
+.setting .hint{font-size:12.5px;color:var(--ink3);margin-top:6px;line-height:1.45}
+.setting .row{display:flex;justify-content:space-between;align-items:baseline}
+.sidefoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--sage-line);display:flex;flex-direction:column;gap:1px}
+
+.main{min-width:0;padding:32px 40px 40px}
+.inner{max-width:1180px;margin:0 auto}
+.crumb{font-size:14px;color:var(--ink3);margin-bottom:6px}
+.crumb a{color:var(--ink2);text-decoration:none}
+.pagehead h1{font:600 34px/1.2 var(--serif);letter-spacing:-.02em}
+.pagehead p{margin:6px 0 0;color:var(--ink2);font-size:16px;max-width:70ch}
+.pagehead{margin-bottom:24px}
+
+.form .card-b{display:grid;gap:14px}
+.field label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.field label span{color:var(--ink3);font-weight:400}
+.field textarea,.field input{width:100%;border:1px solid var(--border-strong);border-radius:var(--r-ctl);padding:10px 12px;font:15px/1.6 var(--sans);color:var(--ink);background:var(--surface)}
+.field textarea{min-height:190px;resize:vertical}
+.field input{height:40px}
+.field textarea:focus,.field input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.formfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--border);background:#FCFBF9;border-radius:0 0 var(--r-card) var(--r-card)}
+.formfoot .modeline{font-size:14px;color:var(--ink2);margin-left:auto}
+.err{color:var(--bad);font-size:14px}
+
+.results{margin-top:28px}
+.verdict{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--neutral);border-radius:12px;padding:24px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.verdict .v{font:600 44px/1.1 var(--serif);letter-spacing:-.02em;margin-top:6px}
+.verdict p{margin:10px 0 0;color:var(--ink2);font-size:16px;max-width:70ch}
+.verdict .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.verdict.bad{border-left-color:var(--bad)}.verdict.bad .v{color:var(--bad)}
+.verdict.amber{border-left-color:#D9822B}.verdict.amber .v{color:var(--amber)}
+.verdict.ok{border-left-color:var(--ok)}.verdict.ok .v{color:var(--ok)}
+.verdict.watch .v{color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr));gap:10px 22px;min-width:270px}
+.nums div b{display:block;font:600 28px/1 var(--serif)}
+.nums div span{font-size:13px;color:var(--ink3)}
+
+.sources{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0 0;border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface);overflow:hidden}
+.sources button{all:unset;cursor:pointer;padding:12px 14px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:6px;min-width:0}
+.sources button:last-child{border-right:0}
+.sources button:hover{background:#FCFBF9}
+.sources button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sources .t{font-size:14px;font-weight:600;color:var(--ink)}
+.sources .q{font-size:12.5px;color:var(--ink3);line-height:1.4}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;margin-top:20px;align-items:start}
+.groupcard{margin-bottom:16px;scroll-margin-top:16px}
+.groupcard .card-h{flex-wrap:wrap}
+.groupcard .card-h .q{font-size:13px;color:var(--ink3);flex-basis:100%}
+.groupcard .empty{font-size:14px;color:var(--ink3);margin:0}
+.side-card{margin-bottom:16px}
+.kv2{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
+.kv2 span:nth-child(odd){color:var(--ink2)}
+.ents{display:grid;gap:10px;font-size:14px}
+.ents div b{display:block;font-size:12.5px;font-weight:500;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.ents div span{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.notes{font-size:14px;color:var(--ink2);white-space:pre-wrap}
+.exports{display:flex;gap:8px;flex-wrap:wrap}
+
+.trace{list-style:none;margin:0;padding:0;font-size:14px}
+.trace li{display:grid;grid-template-columns:52px 92px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid #F2EEE8;align-items:baseline}
+.trace li:first-child{border-top:0}
+.trace .t{font:12.5px var(--mono);color:var(--ink3);text-align:right}
+.trace .k{font-size:12px;font-weight:500;padding:1px 7px;border-radius:5px;background:var(--neutral-tint);color:var(--ink2);justify-self:start;white-space:nowrap}
+.trace .k.call{background:var(--brand-tint);color:var(--brand)}
+.trace .k.claude{background:var(--lilac);color:#4B3F72}
+.trace .k.err{background:var(--bad-tint);color:var(--bad)}
+.trace .k.ok{background:var(--ok-tint);color:var(--ok)}
+.trace .m{overflow-wrap:anywhere}
+.trace .m code{font:13px var(--mono)}
+.trace .m small{display:block;color:var(--ink3);font-size:13px}
+.trace li.enter{animation:rise .2s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(3px)}}
+.running{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:14px}
+.spin{width:14px;height:14px;border:2px solid var(--border-strong);border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.disclaimer{font-size:13px;color:var(--ink3);margin-top:20px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink3);margin:-4px 0 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+@media (max-width:1180px){.cols{grid-template-columns:1fr}.verdict{grid-template-columns:1fr}.sources{grid-template-columns:repeat(2,1fr)}.sources button{border-bottom:1px solid var(--border)}}
+@media (max-width:880px){
+  .layout{grid-template-columns:1fr}
+  aside.side{position:static;height:auto}
+  .sidefoot{margin-top:12px}
+  .main{padding:24px 18px}
+  .grid2{grid-template-columns:1fr}
+  .verdict .v{font-size:34px}
+  .trace li{grid-template-columns:44px minmax(0,1fr)}.trace .k{grid-column:2}.trace .m{grid-column:2}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" aria-label="Pramaan">
+    <div class="brand">
+      <a class="wordmark" href="/"><span class="dev">प्रमाण</span><span class="lat">Pramaan</span></a>
+      <span class="demo">Demo</span>
+    </div>
+    <button class="btn primary newbtn" id="newBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New investigation
+    </button>
+
+    <nav class="sidenav" aria-label="Samples">
+      <div class="grp">Sample offers</div>
+      <div id="sampleList"></div>
+    </nav>
+
+    <div class="grp">Settings</div>
+    <div class="setting">
+      <label class="l" id="modeLabel">Mode</label>
+      <div class="seg" role="group" aria-labelledby="modeLabel">
+        <button type="button" id="modeOffline" aria-pressed="true">Offline</button>
+        <button type="button" id="modeAgent" aria-pressed="false">Agent</button>
+      </div>
+      <div class="hint" id="modeHint">Offline runs the same tools in a fixed order, with no API calls. The two web-search checks are skipped.</div>
+    </div>
+    <div class="setting" id="keyBox">
+      <label class="l" for="apiKey">Anthropic API key</label>
+      <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+      <div class="hint">Sent with each investigation and used for that one only. Never stored.</div>
+    </div>
+    <div class="setting">
+      <div class="row"><label class="l" for="budget">Tool-call budget</label><span class="mono" id="budgetVal">8</span></div>
+      <input type="range" id="budget" min="3" max="12" value="8">
+      <div class="hint">The most tools the agent may call in one investigation.</div>
+    </div>
+
+    <div class="sidefoot">
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Overview</a>
+      <a href="/#verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>How the verdict works</a>
+      <a href="https://github.com/pajiala99/pramaan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Source on GitHub</a>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="inner">
+      <div class="crumb"><a href="/">Pramaan</a> / Investigations</div>
+      <div class="pagehead">
+        <h1>Check a job offer</h1>
+        <p>Paste the message or email. The agent gathers evidence from up to five sources, cites each finding, and a fixed rulebook gives the verdict.</p>
+      </div>
+
+      <form class="card form" id="offerForm" autocomplete="off">
+        <div class="card-h"><h2>The offer</h2><span class="aside" id="sampleNote">Or pick a sample offer on the left</span></div>
+        <div class="card-b">
+          <div class="field">
+            <label for="message">Job offer <span>(the message or email, pasted as it is)</span></label>
+            <textarea id="message" name="message" placeholder="Dear Candidate, your profile has been shortlisted..."></textarea>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="company">Company <span>(optional)</span></label><input id="company" name="company"></div>
+            <div class="field"><label for="website">Company website <span>(optional)</span></label><input id="website" name="website"></div>
+            <div class="field"><label for="recruiter_email">Recruiter email <span>(optional)</span></label><input id="recruiter_email" name="recruiter_email"></div>
+            <div class="field"><label for="recruiter_phone">Recruiter phone <span>(optional)</span></label><input id="recruiter_phone" name="recruiter_phone"></div>
+          </div>
+        </div>
+        <div class="formfoot">
+          <button class="btn primary big" id="runBtn" type="submit">Investigate</button>
+          <button class="btn big" id="clearBtn" type="button">Clear</button>
+          <span class="err" id="formErr" role="alert"></span>
+          <span class="modeline" id="modeLine">Offline mode · no API calls</span>
+        </div>
+      </form>
+
+      <div class="results" id="results" aria-live="polite"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const FIELDS = ['message', 'company', 'website', 'recruiter_email', 'recruiter_phone'];
+const state = {mode: 'offline', serverKey: false, samples: [], report: null, running: false};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : null;
+
+const VERDICT = {
+  'Likely scam': {cls: 'bad', short: 'Do not pay or share anything. The evidence points to a scam.'},
+  'Suspicious': {cls: 'amber', short: 'Be careful. There is risk, but nothing that proves fraud.'},
+  'Likely genuine': {cls: 'ok', short: 'No risk found, and two independent sources support it. Still, never pay to get a job.'},
+  'Not enough evidence': {cls: 'watch', short: 'The checks could not confirm it either way. Verify with the company directly.'},
+};
+const KIND = {
+  run_start: ['Start', ''], llm_request: ['Claude', 'claude'], llm_text: ['Claude', 'claude'],
+  tool_call: ['Tool call', 'call'], tool_result: ['Result', 'ok'], tool_error: ['Error', 'err'],
+  tool_skipped: ['Skipped', ''], budget: ['Budget', 'err'], fallback: ['Fallback', ''],
+  safety_net: ['Safety net', ''], run_end: ['Done', 'ok'],
+};
+const ACRONYMS = {upi: 'UPI', otp: 'OTP', pin: 'PIN', url: 'URL', urls: 'URLs', tls: 'TLS', https: 'HTTPS', id: 'ID', hr: 'HR', rdap: 'RDAP', whois: 'WHOIS', wfh: 'WFH'};
+const SIGNAL_LABEL = s => String(s).toLowerCase().split('_').map((w, i) => ACRONYMS[w] || (i ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+
+/* ---------- settings ---------- */
+function setMode(m) {
+  state.mode = m;
+  $('#modeOffline').setAttribute('aria-pressed', m === 'offline');
+  $('#modeAgent').setAttribute('aria-pressed', m === 'agent');
+  updateModeLine();
+}
+function hasKey() { return state.serverKey || $('#apiKey').value.trim().length > 0; }
+function updateModeLine() {
+  const agent = state.mode === 'agent';
+  $('#modeHint').textContent = agent
+    ? 'Claude plans which checks to run, and the two web-search checks run too. Needs an Anthropic API key.'
+    : 'Offline runs the same tools in a fixed order, with no API calls. The two web-search checks are skipped.';
+  $('#keyBox').classList.toggle('hidden', !agent || state.serverKey);
+  $('#modeLine').textContent = !agent ? 'Offline mode · no API calls'
+    : hasKey() ? 'Agent mode · Claude plans the checks' : 'Agent mode needs a key · will run offline';
+}
+$('#modeOffline').onclick = () => setMode('offline');
+$('#modeAgent').onclick = () => setMode('agent');
+$('#apiKey').oninput = updateModeLine;
+$('#budget').oninput = e => $('#budgetVal').textContent = e.target.value;
+
+/* ---------- samples ---------- */
+function renderSamples() {
+  const kinds = {scam: 'Expected: Likely scam', genuine: 'Expected: Likely genuine', ambiguous: 'Expected: Suspicious'};
+  $('#sampleList').innerHTML = state.samples.map(s =>
+    `<button type="button" class="smp" data-id="${esc(s.id)}">${esc(s.name)}<small>${esc(kinds[s.kind] || 'Expected: ' + s.expected)}</small></button>`
+  ).join('');
+  $('#sampleList').querySelectorAll('button').forEach(b => b.onclick = () => { loadSample(b.dataset.id); run(); });
+}
+function loadSample(id) {
+  const s = state.samples.find(x => x.id === id);
+  if (!s) return;
+  FIELDS.forEach(f => $('#' + f).value = s.case[f] || '');
+  $('#sampleList').querySelectorAll('button').forEach(b => b.dataset.id === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  $('#sampleNote').textContent = 'Sample: ' + s.name;
+}
+function clearAll() {
+  FIELDS.forEach(f => $('#' + f).value = '');
+  $('#results').innerHTML = '';
+  $('#formErr').textContent = '';
+  $('#sampleNote').textContent = 'Or pick a sample offer on the left';
+  $('#sampleList').querySelectorAll('button').forEach(b => b.removeAttribute('aria-current'));
+  state.report = null;
+  $('#message').focus();
+}
+$('#clearBtn').onclick = clearAll;
+$('#newBtn').onclick = () => { clearAll(); scrollTo({top: 0, behavior: 'smooth'}); };
+
+/* ---------- running ---------- */
+$('#offerForm').onsubmit = e => { e.preventDefault(); run(); };
+
+async function run() {
+  if (state.running) return;
+  const body = Object.fromEntries(FIELDS.map(f => [f, $('#' + f).value]));
+  if (!body.message.trim()) { $('#formErr').textContent = 'Paste the job offer text first.'; $('#message').focus(); return; }
+  $('#formErr').textContent = '';
+  body.mode = state.mode;
+  body.budget = Number($('#budget').value);
+  if (state.mode === 'agent' && $('#apiKey').value.trim()) body.api_key = $('#apiKey').value.trim();
+
+  state.running = true; state.report = null;
+  $('#runBtn').disabled = true; $('#runBtn').textContent = 'Investigating…';
+  $('#results').innerHTML = `
+    <div class="card"><div class="card-h"><h2>Investigation</h2><span class="aside"><span class="running"><span class="spin"></span>Running the checks</span></span></div>
+    <div class="card-b"><ol class="trace" id="liveTrace"></ol></div></div>`;
+  $('#results').scrollIntoView({behavior: 'smooth', block: 'start'});
+
+  try {
+    const res = await fetch('/api/investigate', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      throw new Error(j.error || `The server answered ${res.status}.`);
+    }
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (line) handle(JSON.parse(line));
+      }
+    }
+    if (buf.trim()) handle(JSON.parse(buf));
+    if (!state.report) throw new Error('The investigation ended without a report.');
+  } catch (err) {
+    $('#results').innerHTML = `<div class="card"><div class="card-b"><p class="err" style="margin:0">${esc(err.message || err)}</p></div></div>`;
+  } finally {
+    state.running = false;
+    $('#runBtn').disabled = false; $('#runBtn').textContent = 'Investigate';
+  }
+}
+
+function handle(msg) {
+  if (msg.type === 'event') {
+    const ol = $('#liveTrace');
+    if (ol) { ol.insertAdjacentHTML('beforeend', traceItem(msg, true)); }
+  } else if (msg.type === 'report') {
+    state.report = msg;
+    renderReport(msg);
+  } else if (msg.type === 'error') {
+    throw new Error(msg.message);
+  }
+}
+
+function traceItem(ev, live) {
+  const [label, cls] = KIND[ev.kind] || [ev.kind, ''];
+  const d = ev.data || {};
+  let m;
+  if (ev.kind === 'tool_call' && d.tool) {
+    const origin = d.origin && d.origin !== 'agent' ? ` <span class="chip">${esc(d.origin)}</span>` : '';
+    const args = d.args && Object.keys(d.args).length ? `<small class="mono">${esc(JSON.stringify(d.args).slice(0, 180))}</small>` : '';
+    m = `<code>${esc(d.tool)}</code>${origin}${d.reason ? ` · ${esc(d.reason)}` : ''}${args}`;
+  } else if (ev.kind === 'tool_result' && (d.evidence || []).length) {
+    m = `${esc(ev.message)}<small>${d.evidence.map(e => `${esc(e.id)} ${esc(SIGNAL_LABEL(e.signal))}`).join(' · ')}</small>`;
+  } else if (ev.kind === 'llm_text') {
+    m = esc(String(ev.message).slice(0, 400));
+  } else {
+    m = esc(ev.message);
+  }
+  return `<li${live ? ' class="enter"' : ''}><span class="t">${Number(ev.t || 0).toFixed(1)}s</span><span class="k ${cls}">${esc(label)}</span><span class="m">${m}</span></li>`;
+}
+
+/* ---------- report ---------- */
+function groupStatus(g, ev) {
+  const items = g.evidence.map(id => ev[id]).filter(Boolean);
+  const strong = p => items.some(e => e.polarity === p && e.severity !== 'low');
+  if (strong('risk')) return ['Risk', 'bad'];
+  if (strong('trust')) return ['Trust', 'ok'];
+  if (g.status === 'checked') return ['Checked', 'watch'];
+  if (g.status.startsWith('skipped')) return ['Needs API key', 'watch'];
+  if (g.status === 'check failed') return ['Check failed', 'amber'];
+  return ['Not checked', 'watch'];
+}
+function findingClass(e) {
+  if (e.polarity === 'risk') return 'risk-' + e.severity;
+  return e.polarity;
+}
+function badge(e) {
+  if (e.polarity === 'trust') return '<span class="st ok">Trust</span>';
+  if (e.polarity === 'info') return '<span class="st watch">Context</span>';
+  return {high: '<span class="st bad">High risk</span>', medium: '<span class="st amber">Medium risk</span>', low: '<span class="st watch">Low risk</span>'}[e.severity];
+}
+function citation(c) {
+  if (c.kind === 'quote') return `<blockquote>“${esc(c.ref)}”</blockquote>`;
+  if (c.kind === 'url') {
+    const u = safeUrl(c.ref);
+    return `<div class="src">Source: ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(c.title || c.ref)}</a>` : esc(c.ref)}</div>`;
+  }
+  return `<div class="src">Lookup: ${esc(c.ref)}</div>`;
+}
+
+function renderReport(r) {
+  const v = VERDICT[r.verdict] || VERDICT['Not enough evidence'];
+  const ev = Object.fromEntries(r.evidence.map(e => [e.id, e]));
+  const facts = r.facts || {};
+  const riskN = (facts.risk_groups || []).length, trustN = (facts.trust_groups || []).length;
+  const modeTxt = r.mode === 'agent' ? 'Agent mode' : 'Offline playbook';
+
+  const sources = r.groups.map(g => {
+    const [st, cls] = groupStatus(g, ev);
+    return `<button type="button" data-g="${esc(g.id)}"><span class="t">${esc(g.title)}</span><span class="st ${cls}" style="align-self:flex-start">${esc(st)}</span><span class="q">${esc(g.question)}</span></button>`;
+  }).join('');
+
+  const groups = r.groups.map(g => {
+    const items = g.evidence.map(id => ev[id]).filter(Boolean);
+    const [st, cls] = groupStatus(g, ev);
+    const body = items.length ? items.map(e => `
+      <div class="finding ${findingClass(e)}">
+        <h4>${esc(SIGNAL_LABEL(e.signal))} ${badge(e)}<span class="mono">${esc(e.id)} · ${esc(e.tool || '')}</span></h4>
+        <p>${esc(e.summary)}</p>
+        ${(e.citations || []).map(citation).join('')}
+      </div>`).join('')
+      : `<p class="empty">${g.status.startsWith('skipped') ? 'This check needs Claude with web search. Add an API key and switch to Agent mode.' : g.status === 'check failed' ? 'The check could not run this time. It is not counted as evidence.' : 'Nothing recorded for this source.'}</p>`;
+    return `<section class="card groupcard" id="g-${esc(g.id)}"><div class="card-h"><h3>${esc(g.title)}</h3><span class="st ${cls}">${esc(st)}</span><span class="aside">${items.length} item${items.length === 1 ? '' : 's'}</span><span class="q">${esc(g.question)}</span></div><div class="card-b">${body}</div></section>`;
+  }).join('');
+
+  const ents = r.entities || {};
+  const entRows = [
+    ['Company', ents.known_company || (ents.company_candidates || []).join(', ')],
+    ['Role', (ents.role_candidates || []).join(', ')],
+    ['Emails', (ents.emails || []).map(e => e.address + (e.free_provider ? ' (free mail)' : '')).join(', ')],
+    ['Phones', (ents.phones || []).join(', ')],
+    ['UPI IDs', (ents.upi_ids || []).join(', ')],
+    ['Domains', (ents.domains || []).join(', ')],
+    ['Amounts', (ents.amounts || []).join(', ')],
+  ].filter(([, val]) => val);
+
+  $('#results').innerHTML = `
+    <section class="verdict ${v.cls}">
+      <div>
+        <div class="kicker">Verdict</div>
+        <div class="v">${esc(r.verdict)}</div>
+        <p><b style="color:var(--ink);font-weight:600">${esc(v.short)}</b> ${esc(r.explanation)}</p>
+        <div class="chips"><span class="chip mono">${esc(r.rule)}</span><span class="chip">${esc(modeTxt)}</span><span class="chip">Decided by the rulebook, not the AI</span></div>
+      </div>
+      <div class="nums">
+        <div><b>${riskN} / ${r.all_groups}</b><span>risk sources</span></div>
+        <div><b>${trustN} / ${r.all_groups}</b><span>trust sources</span></div>
+        <div><b>${r.evidence.length}</b><span>evidence items</span></div>
+        <div><b>${r.tool_calls.agent} / ${r.tool_calls.budget}</b><span>agent tool calls${r.tool_calls.extra ? ` · +${r.tool_calls.extra} playbook` : ''}</span></div>
+      </div>
+    </section>
+    <div class="sources" aria-label="Evidence sources">${sources}</div>
+
+    <div class="cols">
+      <div>
+        <div class="legend"><span><i style="background:var(--bad)"></i>High risk</span><span><i style="background:#D9822B"></i>Medium risk</span><span><i style="background:#E5C07B"></i>Low risk, shown but never moves the verdict</span><span><i style="background:var(--ok)"></i>Trust</span><span><i style="background:var(--border-strong)"></i>Context</span></div>
+        ${groups}
+        <section class="card"><div class="card-h"><h3>Tool-call trace</h3><span class="aside">${esc(r.stop_reason)}</span></div><div class="card-b"><ol class="trace">${(r.trace || []).map(t => traceItem({...t, data: {}}, false)).join('')}</ol></div></section>
+      </div>
+      <div>
+        <section class="card side-card"><div class="card-h"><h3>What the offer contains</h3></div><div class="card-b"><div class="ents">${entRows.length ? entRows.map(([k, val]) => `<div><b>${esc(k)}</b><span>${esc(val)}</span></div>`).join('') : '<span class="muted">Nothing extracted.</span>'}</div></div></section>
+        <section class="card side-card"><div class="card-h"><h3>Agent notes</h3></div><div class="card-b"><div class="notes">${r.agent_notes ? esc(r.agent_notes) : '<span style="color:var(--ink3)">No notes: this run used the offline playbook. In Agent mode, Claude summarises what it checked here. The notes never set the verdict.</span>'}</div></div></section>
+        <section class="card side-card"><div class="card-h"><h3>Export</h3></div><div class="card-b"><div class="exports"><button class="btn small" type="button" id="dlMd">Report (Markdown)</button><button class="btn small" type="button" id="dlJson">Report (JSON)</button></div></div></section>
+      </div>
+    </div>
+    <p class="disclaimer">${esc(r.disclaimer)}</p>`;
+
+  document.querySelectorAll('.sources button').forEach(b => b.onclick = () => document.getElementById('g-' + b.dataset.g).scrollIntoView({behavior: 'smooth', block: 'start'}));
+  document.querySelector('.verdict').scrollIntoView({behavior: 'smooth', block: 'start'});
+  $('#dlMd').onclick = () => download('pramaan_report.md', r.markdown, 'text/markdown');
+  $('#dlJson').onclick = () => { const {markdown, disclaimer, type, groups, all_groups, ...rest} = r; download('pramaan_report.json', JSON.stringify(rest, null, 2), 'application/json'); };
+}
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ---------- boot ---------- */
+(async function boot() {
+  try {
+    const [h, s] = await Promise.all([fetch('/api/health').then(r => r.json()), fetch('/api/samples').then(r => r.json())]);
+    state.serverKey = !!h.server_key;
+    state.samples = s;
+    $('#budget').value = h.max_tool_calls || 8; $('#budgetVal').textContent = $('#budget').value;
+    if (state.serverKey) setMode('agent');
+    renderSamples();
+    const want = new URLSearchParams(location.search).get('sample');
+    if (want && state.samples.some(x => x.id === want)) { loadSample(want); run(); }
+  } catch (e) {
+    $('#formErr').textContent = 'Could not reach the server.';
+  }
+  updateModeLine();
+})();
+</script>
+</body>
+</html>

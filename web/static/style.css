@@ -1,0 +1,74 @@
+/* PRAMAAN design tokens and components. Warm paper, ink, one deep teal for links and focus.
+   Status colours always carry a text label too. */
+:root{
+  --bg:#FAF8F5; --surface:#FFFFFF; --border:#E7E2DA; --border-strong:#D6CFC4;
+  --ink:#1B1A17; --ink2:#5B5750; --ink3:#736E66; --btn:#16181D; --btn-hover:#2A2D33;
+  --brand:#0E5A6B; --brand-hover:#0B4A58; --brand-tint:#E6EFF0;
+  --bad:#B42318; --bad-tint:#FBECEA; --ok:#1E7B4F; --ok-tint:#E8F3EC;
+  --amber:#8A5300; --amber-tint:#FBF1E0; --neutral:#5B5750; --neutral-tint:#F0EDE8;
+  --sage:#E6EFE8; --sage-line:#D3E1D7; --sage-hover:#D9E7DD; --lilac:#EEEAF6; --lilac-line:#DDD6EC;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Noto Sans Devanagari",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --r-card:10px; --r-ctl:8px; --ease:cubic-bezier(.2,.7,.3,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{margin:0;font-weight:600}
+.serif{font-family:var(--serif);letter-spacing:-.02em}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink2)}
+.hidden{display:none!important}
+
+/* wordmark */
+.wordmark{display:inline-flex;align-items:baseline;gap:10px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wordmark .dev{font:600 24px/1 "Noto Sans Devanagari",var(--serif)}
+.wordmark .lat{font:600 24px/1 var(--serif);letter-spacing:-.01em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:var(--r-ctl);border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font:500 15px var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s var(--ease),border-color .15s var(--ease)}
+.btn:hover{background:#F6F3EE}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btn-hover)}
+.btn.small{height:32px;padding:0 12px;font-size:14px}
+.btn.big{height:48px;padding:0 22px;font-size:16px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* status pills */
+.st{display:inline-block;font-size:13px;font-weight:500;padding:2px 8px;border-radius:6px;white-space:nowrap;line-height:1.5}
+.st.bad{color:var(--bad);background:var(--bad-tint)}
+.st.ok{color:var(--ok);background:var(--ok-tint)}
+.st.amber{color:var(--amber);background:var(--amber-tint)}
+.st.watch{color:var(--neutral);background:var(--neutral-tint)}
+.st.brand{color:var(--brand);background:var(--brand-tint)}
+.chip{display:inline-block;font-size:13px;color:var(--ink2);background:var(--neutral-tint);border-radius:6px;padding:2px 8px;white-space:nowrap}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card)}
+.card-h{display:flex;align-items:baseline;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.card-h h2,.card-h h3{font-size:16px}
+.card-h .aside{margin-left:auto;font-size:13px;color:var(--ink3);text-align:right}
+.card-b{padding:16px 20px}
+.kicker{font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase}
+
+/* evidence finding (left border carries the polarity) */
+.finding{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--border-strong);border-radius:var(--r-ctl);padding:12px 14px;margin-bottom:8px}
+.finding.risk-high{border-left-color:var(--bad)}
+.finding.risk-medium{border-left-color:#D9822B}
+.finding.risk-low{border-left-color:#E5C07B}
+.finding.trust{border-left-color:var(--ok)}
+.finding.info{border-left-color:var(--border-strong)}
+.finding h4{font-size:15px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.finding h4 .mono{margin-left:auto;font-size:13px;color:var(--ink3);font-weight:400}
+.finding p{margin:4px 0 0;font-size:15px}
+.finding blockquote{margin:8px 0 0;padding:0 0 0 10px;border-left:2px solid var(--border);font-size:14px;line-height:1.75;color:var(--ink2);overflow-wrap:anywhere}
+.finding blockquote mark{background:var(--bad-tint);color:var(--ink);padding:0 2px;border-radius:2px}
+.finding .src{font-size:13px;color:var(--ink3);margin-top:6px;overflow-wrap:anywhere}
+.finding .src a{color:var(--brand)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pramaan: check a job offer before you pay</title>
+<meta name="description" content="Pramaan is an AI agent that investigates a job offer, cites every piece of evidence, and lets a fixed rulebook decide whether it is a recruitment scam.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181D'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='19' font-weight='600' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+nav.top{position:sticky;top:0;z-index:10;background:rgba(250,248,245,.96);border-bottom:1px solid transparent;transition:border-color .15s ease-out}
+nav.top.scrolled{border-bottom-color:var(--border)}
+nav.top .wrap{display:flex;align-items:center;gap:32px;height:68px}
+nav.top .links{display:flex;gap:26px;margin-left:auto}
+nav.top .links a{color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
+nav.top .links a:hover{color:var(--ink)}
+
+.hero{padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.hero .copy{padding-top:36px}
+.hero h1{font:600 60px/1.06 var(--serif);letter-spacing:-.025em;max-width:13ch}
+.hero p.sub{font-size:19px;line-height:1.6;color:var(--ink2);margin:22px 0 32px;max-width:46ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .note{margin-top:28px;font-size:14px;color:var(--ink3)}
+
+.figure{display:grid;gap:16px}
+.vcard{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--bad);border-radius:12px;padding:24px 26px}
+.vcard .kicker{margin-bottom:8px}
+.vcard .v{font:600 40px/1.1 var(--serif);letter-spacing:-.02em;color:var(--bad)}
+.vcard p{margin:10px 0 0;color:var(--ink2);font-size:15px}
+.vcard .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.frags{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.frag{background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.frag.offer{padding:14px 16px}
+.frag.groups{padding:10px 0}
+.frag h4{margin:0 0 8px;font:500 13px var(--sans);color:var(--ink3);letter-spacing:.03em;text-transform:uppercase}
+.frag.groups h4{padding:0 14px}
+.tline{padding:8px 10px;border:1px solid var(--border);border-left:3px solid var(--bad);border-radius:8px;margin-top:8px;font-size:14px;line-height:1.7}
+.tline small{display:block;font-size:13px;color:var(--ink3)}
+.tline .tag{display:block;margin-top:4px;font-size:13px;color:var(--bad);font-weight:500}
+.rl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;font-size:14px;border-top:1px solid #F2EEE8}
+.rl:first-of-type{border-top:0}
+
+section.block{padding:88px 0}
+section.block.alt{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.block h2{font:600 40px/1.15 var(--serif);letter-spacing:-.02em;max-width:24ch}
+.block p.lede{font-size:18px;color:var(--ink2);max-width:62ch;margin:16px 0 0}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+.cols3 p{margin:0;color:var(--ink2)}
+.cols3 b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.step .n{font:500 14px var(--mono);color:var(--brand)}
+.step h3{font:600 24px var(--serif);margin:6px 0 8px}
+.step p{margin:0 0 16px;color:var(--ink2)}
+.mini{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:14px;min-height:150px}
+.mini .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #F2EEE8}
+.mini .row:first-child{border-top:0}
+.mini code{font:13px var(--mono);color:var(--ink2)}
+.rulelist{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:36px}
+.rule{padding:18px 0;border-top:1px solid var(--border)}
+.rule b{display:block;font-weight:600}
+.rule span{display:block;color:var(--ink2);margin-top:2px}
+.rule small{display:block;font:13px var(--mono);color:var(--ink3);margin-top:6px}
+.verdicts{margin-top:36px;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden}
+.vrow{display:grid;grid-template-columns:70px 190px minmax(0,1fr);gap:16px;align-items:center;padding:16px 20px;border-top:1px solid var(--border)}
+.vrow:first-child{border-top:0}
+.vrow .mono{color:var(--ink3);font-size:14px}
+.vrow p{margin:0;color:var(--ink2)}
+.limits{columns:2;column-gap:48px;margin:28px 0 0;padding-left:20px;color:var(--ink2)}
+.limits li{margin:0 0 12px;break-inside:avoid}
+.limits b{color:var(--ink);font-weight:600}
+.built{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.built .item b{display:block;font:600 20px var(--serif);margin-bottom:6px}
+.built .item p{margin:0;color:var(--ink2)}
+.cta-band{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer{padding:48px 0 64px;border-top:1px solid var(--border);color:var(--ink2);font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer p{margin:0 0 8px}
+.reveal{transition:opacity .45s ease-out,transform .45s ease-out}
+.reveal.pre{opacity:0;transform:translateY(8px)}
+@media (max-width:1080px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero h1{font-size:46px}
+  .hero .copy{padding-top:8px}
+  .cols3,.steps,.built{grid-template-columns:1fr}
+  .rulelist{grid-template-columns:1fr}
+  .limits{columns:1}
+  nav.top .links{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .hero h1{font-size:38px}
+  .frags{grid-template-columns:1fr}
+  .block h2{font-size:32px}
+  .vrow{grid-template-columns:1fr;gap:6px}
+}
+</style>
+</head>
+<body>
+<nav class="top" id="top">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-label="Pramaan home"><span class="dev">प्रमाण</span><span class="lat">Pramaan</span></a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#checks">The checks</a>
+      <a href="#verdict">The verdict</a>
+      <a href="#built">Built with</a>
+    </div>
+    <a class="btn primary" href="/app">Open the app</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Check a job offer before you pay a rupee.</h1>
+      <p class="sub">Pramaan is an AI agent that investigates a job offer the way a careful friend would: it reads the message, checks the sender and the website, and looks for the job on the company's own site. Every finding is cited, and a fixed rulebook, not the AI, gives the verdict.</p>
+      <div class="ctas">
+        <a class="btn primary big" href="/app">Check an offer</a>
+        <a class="btn big" href="/app?sample=1_scam_amazon_wfh">Try a scam sample</a>
+      </div>
+      <p class="note">Works without an API key. Built for Homingo Hack Days 2026, Agents track.</p>
+    </div>
+
+    <div class="figure" aria-label="An example verdict on a fake Amazon work-from-home offer">
+      <div class="vcard">
+        <div class="kicker">Verdict · sample offer from "Amazon HR"</div>
+        <div class="v">Likely scam</div>
+        <p>A direct fraud indicator in the message, corroborated by risk evidence from 3 independent sources.</p>
+        <div class="chips"><span class="chip mono">R1_CORROBORATED_SCAM</span><span class="chip">10 evidence items</span><span class="chip">every one cited</span></div>
+      </div>
+      <div class="frags">
+        <div class="frag offer">
+          <h4>From the offer</h4>
+          <div class="tline"><small>Message · E1</small>pay the one-time refundable registration fee of Rs. 499 to our UPI ID<span class="tag">Asks the candidate to pay</span></div>
+          <div class="tline"><small>Sender · E9</small>https://amazon-hr-careers.online<span class="tag">Lookalike of an Amazon domain</span></div>
+        </div>
+        <div class="frag groups">
+          <h4>Evidence sources</h4>
+          <div class="rl">Message content<span class="st bad">Risk</span></div>
+          <div class="rl">Sender identity<span class="st bad">Risk</span></div>
+          <div class="rl">Domain registry<span class="st bad">Risk</span></div>
+          <div class="rl">Official listing<span class="st watch">Needs a key</span></div>
+          <div class="rl">Public reports<span class="st watch">Needs a key</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="block alt reveal">
+  <div class="wrap">
+    <div class="kicker">The problem</div>
+    <h2>A fake offer looks exactly like a real one, until it asks for money.</h2>
+    <p class="lede">Recruitment scams in India target students and freshers with work-from-home jobs, "registration fees" and offers that skip the interview. They use real company names, so the only defence is to check, and most people don't know what to check.</p>
+    <div class="cols3">
+      <p><b>The ask is hidden in a friendly message.</b>A "refundable" fee, a UPI ID, a request for an OTP, all wrapped in an HR greeting.</p>
+      <p><b>The sender borrows a real brand.</b>A Gmail address or a lookalike domain such as amazon-hr-careers.online, one character away from trust.</p>
+      <p><b>An AI that just says "scam" isn't enough.</b>People need to see why, with the exact line, the lookup or the link behind each finding.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>The agent gathers evidence. The rulebook decides.</h2>
+    <p class="lede">Claude plans which checks to run and calls the tools. Without an API key, a fixed playbook calls the same tools, so the app always gives an answer.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Paste the offer</h3>
+        <p>The message or email, and optionally the company, website, recruiter email and phone.</p>
+        <div class="mini">
+          <div class="row"><span>Company</span><code>Amazon</code></div>
+          <div class="row"><span>Website</span><code>amazon-hr-careers.online</code></div>
+          <div class="row"><span>Recruiter</span><code>…recruitment@gmail.com</code></div>
+          <div class="row"><span>Phone</span><code>+91 98765 43210</code></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>The agent investigates</h3>
+        <p>Up to five tools, within a budget of tool calls. Each finding becomes a cited evidence item.</p>
+        <div class="mini">
+          <div class="row"><code>extract_entities</code><span class="st ok">done</span></div>
+          <div class="row"><code>detect_red_flags</code><span class="st bad">7 items</span></div>
+          <div class="row"><code>check_domain</code><span class="st bad">3 items</span></div>
+          <div class="row"><code>verify_vacancy</code><span class="st watch">web search</span></div>
+          <div class="row"><code>web_reputation</code><span class="st watch">web search</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>The rulebook decides</h3>
+        <p>Fixed, ordered rules turn the evidence into one of four verdicts. "Likely scam" needs two independent sources.</p>
+        <div class="mini">
+          <div class="row"><span>Direct fraud indicator</span><span class="st bad">Yes</span></div>
+          <div class="row"><span>Independent risk sources</span><span class="st bad">3 of 5</span></div>
+          <div class="row"><span>Rule fired</span><code>R1</code></div>
+          <div class="row"><span>Verdict</span><b style="color:var(--bad)">Likely scam</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt reveal" id="checks">
+  <div class="wrap">
+    <div class="kicker">The five checks</div>
+    <h2>Five tools, five independent sources of truth.</h2>
+    <p class="lede">Three tools are deterministic and run offline. Two use Claude with web search, and a link only counts if the search really returned it.</p>
+    <div class="rulelist">
+      <div class="rule"><b>What does the offer ask for?</b><span>Fees, deposits, UPI or crypto payments, OTP or PIN requests, task scams, unrealistic pay, WhatsApp-only contact, no interview, urgency. Every hit quotes the line.</span><small>detect_red_flags · message content</small></div>
+      <div class="rule"><b>Is the sender who they claim to be?</b><span>Free-mail recruiters, lookalike domains (amaz0n-careers.in), off-brand domains, and an email that doesn't match the website.</span><small>check_domain · sender identity</small></div>
+      <div class="rule"><b>Is the website real?</b><span>Domain age and registration from RDAP, the modern WHOIS, plus an HTTPS handshake.</span><small>check_domain · domain registry</small></div>
+      <div class="rule"><b>Does the company advertise this job?</b><span>Looks for the role on the company's official careers page, and checks that the offer's domain is the official one.</span><small>verify_vacancy · official listing · Claude + web search</small></div>
+      <div class="rule"><b>Have other people reported it?</b><span>Searches for complaints naming the exact phone number, email, UPI ID or domain. Graded high only if the identifier appears in the cited page.</span><small>web_reputation · public reports · Claude + web search</small></div>
+      <div class="rule"><b>What's in the offer?</b><span>Company, role, emails, phones, UPI IDs, links and amounts, extracted first so every other check gets the right inputs.</span><small>extract_entities · feeds the others</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="verdict">
+  <div class="wrap">
+    <div class="kicker">The verdict</div>
+    <h2>Four verdicts, from fixed rules you can read.</h2>
+    <p class="lede">The rules are ordered and the first match wins. "Asks for a fee" and "asks via UPI" both come from the message, so they count as one source. Low-severity items are shown but never move the verdict.</p>
+    <div class="verdicts">
+      <div class="vrow"><span class="mono">R1</span><span><span class="st bad">Likely scam</span></span><p>At least one direct fraud indicator, and medium or high risk from two or more independent sources.</p></div>
+      <div class="vrow"><span class="mono">R2</span><span><span class="st amber">Suspicious</span></span><p>Any other medium or high risk, including a fraud indicator seen in only one source.</p></div>
+      <div class="vrow"><span class="mono">R3</span><span><span class="st ok">Likely genuine</span></span><p>No medium or high risk, trust from two or more independent sources, and the message was scanned.</p></div>
+      <div class="vrow"><span class="mono">R4</span><span><span class="st watch">Not enough evidence</span></span><p>Everything else. A cautious answer is better than a confident wrong one.</p></div>
+    </div>
+    <ul class="limits">
+      <li><b>Two-source rule.</b> "Likely scam" can't fire on a single source, and a test checks it.</li>
+      <li><b>Budget and timeouts.</b> At most 8 tool calls and 10 model turns. A failed check is "not checked", never evidence.</li>
+      <li><b>Prompt-injection resistant.</b> The offer is fenced as untrusted data, the tools read it directly, and the AI can't set the verdict.</li>
+      <li><b>No invented links.</b> A URL counts only if the web-search tool really returned it in that request.</li>
+      <li><b>Always answers.</b> If Claude is unavailable, a fixed playbook runs the same tools.</li>
+      <li><b>Fair to real brands.</b> A well-known company is never itself labelled fake.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block alt reveal" id="built">
+  <div class="wrap">
+    <div class="kicker">Built with</div>
+    <h2>Claude for the investigation, plain code for the judgement.</h2>
+    <div class="built">
+      <div class="item"><b>Claude Opus 5.5</b><p>The planning agent (tool use) and the reader in the two web-search checks, through the Anthropic API.</p></div>
+      <div class="item"><b>A reusable agent core</b><p><span class="mono" style="font-size:14px">agent_core/</span> knows nothing about jobs: tool contract, budget, evidence ledger, rule engine and fallback.</p></div>
+      <div class="item"><b>61 offline tests</b><p>A scripted Claude, the real SDK against a mocked API, and faked network lookups. No key or internet needed.</p></div>
+    </div>
+    <div class="cta-band" style="margin-top:56px">
+      <h2 style="font-size:32px">Got an offer that feels off? Check it now.</h2>
+      <a class="btn primary big" href="/app">Open the app</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <p><b style="color:var(--ink)">Pramaan</b> (प्रमाण) means evidence, or proof.</p>
+      <p>A decision aid, not legal advice. Genuine employers never ask candidates to pay for a job.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/pajiala99/pramaan">Source on GitHub</a> · MIT licence</p>
+      <p>Hardik Pajiala · Homingo Hack Days 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('top');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), {passive: true});
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -10% 0px'});
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('pre'); io.observe(el); });
+}
+</script>
+</body>
+</html>
