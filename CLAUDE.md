@@ -74,6 +74,7 @@ Still to do (owner: the captain, by hand):
 - [ ] Record the demo video (script in `SUBMISSION.md`), upload it as *Unlisted* on YouTube or
       to Loom or Drive with "Anyone with the link", and check it plays in a private window.
 - [ ] Put the video link in the README table at the top.
-- [ ] Deploy on Render (New → Blueprint → this repo) and put the live link in the README and the form.
+- [x] Deployed on Render: <https://pramaan-bqv3.onrender.com> (Blueprint `pramaan`, auto-deploys on every push to `main`).
+- [ ] Put the live link in the submission form.
 - [ ] Submit at <https://hackathon.homingo.co.in/me> → *Submit project* (text ready in `SUBMISSION.md`).
 - [ ] After saving, open each link once more in a private window.

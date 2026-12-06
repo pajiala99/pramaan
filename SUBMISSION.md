@@ -34,7 +34,13 @@ https://github.com/pajiala99/pramaan
 
 **Demo video link**: the YouTube (unlisted), Loom or Google Drive link, once recorded.
 
-**Live link**: the Render URL once deployed (see README → Deploy). The free plan sleeps when idle, so open it a minute before judges might.
+**Live link**
+
+```
+https://pramaan-bqv3.onrender.com
+```
+
+It's on Render's free plan. The free plan sleeps when idle, so open it a minute before judges might.
 
 ## Checklist
 

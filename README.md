@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Demo video** | _link added before the deadline_ |
-| **Live app** | _being deployed on Render, see [Deploy](#deploy)_ |
+| **Live app** | <https://pramaan-bqv3.onrender.com> (free server: the first visit may take about a minute to wake it) |
 | **Code** | <https://github.com/pajiala99/pramaan> |
 
 Paste a job offer (message or email, plus optional company, website, recruiter email and phone).
