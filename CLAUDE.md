@@ -74,7 +74,7 @@ Still to do (owner: the captain, by hand):
 - [ ] Record the demo video (script in `SUBMISSION.md`), upload it as *Unlisted* on YouTube or
       to Loom or Drive with "Anyone with the link", and check it plays in a private window.
 - [ ] Put the video link in the README table at the top.
-- [x] Deployed on Render: <https://pramaan-bqv3.onrender.com> (Blueprint `pramaan`, auto-deploys on every push to `main`).
+- [x] Deployed on Render: <https://pramaan-bqv3.onrender.com> (Blueprint `pramaan`). It does NOT redeploy on push: the service was made from the public repo URL, without Render's GitHub app. After a push that changes the app, open the service in the Render dashboard → Manual Deploy → Deploy latest commit.
 - [ ] Put the live link in the submission form.
 - [ ] Submit at <https://hackathon.homingo.co.in/me> → *Submit project* (text ready in `SUBMISSION.md`).
 - [ ] After saving, open each link once more in a private window.
