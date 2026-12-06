@@ -1,8 +1,8 @@
 name: keep-awake
 
 # The live demo is on Render's free plan, which sleeps after 15 minutes without a request and
-# then takes about a minute to wake. Judges can open it at any time, so ping it every 10 minutes.
-# GitHub may start scheduled runs a few minutes late. Delete this file once judging is over.
+# then takes about a minute to wake. Pinging the health check every 10 minutes keeps the first
+# visit fast. GitHub may start scheduled runs a few minutes late.
 on:
   schedule:
     - cron: "*/10 * * * *"

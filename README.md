@@ -185,8 +185,6 @@ pramaan/
 │   ├── investigate.py      wiring: runner + tools + playbook + rules
 │   └── report.py           Markdown / JSON report
 ├── samples/                3 cases
-├── CLAUDE.md               context for AI coding sessions (status, rules, next steps)
-├── SUBMISSION.md           hackathon submission checklist and demo script
 └── tests/                  68 offline tests (scripted Claude, real SDK on a mocked API, faked network)
 ```
 

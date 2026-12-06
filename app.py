@@ -22,7 +22,7 @@ from pramaan.report import DISCLAIMER
 from pramaan.signals import ALL_GROUPS, GROUP_LABELS
 from pramaan.verdict_rules import LIKELY_GENUINE, LIKELY_SCAM, NOT_ENOUGH, SUSPICIOUS
 
-st.set_page_config(page_title="PRAMAAN - job offer scam check", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="PRAMAAN - job offer scam check", layout="wide")
 
 FIELDS = ("message", "company", "website", "recruiter_email", "recruiter_phone")
 SAMPLES = {
@@ -30,14 +30,14 @@ SAMPLES = {
     for p in sorted(Path(__file__).parent.joinpath("samples").glob("*.json"))
 }
 VERDICT_STYLE = {
-    LIKELY_SCAM: (st.error, "🚨"),
-    SUSPICIOUS: (st.warning, "⚠️"),
-    LIKELY_GENUINE: (st.success, "✅"),
-    NOT_ENOUGH: (st.info, "❔"),
+    LIKELY_SCAM: st.error,
+    SUSPICIOUS: st.warning,
+    LIKELY_GENUINE: st.success,
+    NOT_ENOUGH: st.info,
 }
 EVENT_ICONS = {
-    T.RUN_START: "🚀", T.LLM_REQUEST: "🧠", T.LLM_TEXT: "💬", T.TOOL_CALL: "🔧", T.TOOL_RESULT: "✅",
-    T.TOOL_ERROR: "⚠️", T.TOOL_SKIPPED: "⏭️", T.BUDGET: "⛔", T.FALLBACK: "🛟", T.SAFETY_NET: "🧷", T.RUN_END: "🏁",
+    T.RUN_START: "start", T.LLM_REQUEST: "claude", T.LLM_TEXT: "claude says", T.TOOL_CALL: "call", T.TOOL_RESULT: "result",
+    T.TOOL_ERROR: "error", T.TOOL_SKIPPED: "skipped", T.BUDGET: "budget", T.FALLBACK: "fallback", T.SAFETY_NET: "safety net", T.RUN_END: "end",
 }
 
 
@@ -48,14 +48,14 @@ def md_escape(text: str) -> str:
 
 def badge(polarity: str, severity: str) -> str:
     if polarity == "trust":
-        return "🟢"
+        return ":green[**trust**]"
     if polarity == "info":
-        return "⚪"
-    return {"high": "🔴", "medium": "🟠", "low": "🟡"}[severity]
+        return ":gray[**context**]"
+    return {"high": ":red[**high**]", "medium": ":orange[**medium**]", "low": ":blue[**low**]"}[severity]
 
 
 def format_event(ev: T.TraceEvent) -> str:
-    head = f"`{ev.elapsed_s:5.1f}s` {EVENT_ICONS.get(ev.kind, '•')} "
+    head = f"`{ev.elapsed_s:5.1f}s` **{EVENT_ICONS.get(ev.kind, ev.kind)}** "
     d = ev.data
     if ev.kind == T.TOOL_CALL and "args" in d:
         reason = f" - _{md_escape(d['reason'])}_" if d.get("reason") else ""
@@ -108,7 +108,7 @@ with st.sidebar:
         st.caption(f"Type: **{s['kind']}** · expected: **{s['expected_verdict']}**  \n{s['why']}")
 
 # ------------------------------------------------------------------ input form
-st.title("🛡️ PRAMAAN")
+st.title("PRAMAAN")
 st.caption("Recruitment-scam investigation agent - Claude gathers the evidence, fixed rules decide the verdict.")
 
 with st.form("offer"):
@@ -142,8 +142,8 @@ if submitted:
 report = st.session_state.get("report")
 if report is not None:
     d, facts = report.decision, report.decision.facts
-    show, icon = VERDICT_STYLE[d.verdict]
-    show(f"### {icon} {d.verdict}\n\n{d.explanation}")
+    show = VERDICT_STYLE[d.verdict]
+    show(f"### {d.verdict}\n\n{d.explanation}")
     st.caption(f"Rule fired: `{d.rule_id}` · mode: {report.run.mode} · stop reason: {report.run.stop_reason}")
 
     m1, m2, m3, m4 = st.columns(4)
@@ -175,7 +175,7 @@ if report is not None:
                             st.caption(f"↳ quote: “{md_escape(c.ref)}”")
                         else:
                             st.caption(f"↳ lookup: {md_escape(c.ref)}")
-        st.caption("🔴 high risk · 🟠 medium risk · 🟡 low risk (shown, not used by the rules) · 🟢 trust · ⚪ context")
+        st.caption("high / medium risk count toward the verdict · low risk is shown, not used by the rules · trust · context")
     with tab_trace:
         for ev in report.run.events:
             st.markdown(format_event(ev))
