@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Demo video** | _link added before the deadline_ |
-| **Live app** | <https://pramaan-bqv3.onrender.com> (free server: the first visit may take about a minute to wake it) |
+| **Live app** | <https://pramaan-bqv3.onrender.com> (free server: the first visit may take about a minute to wake it). It runs in **offline mode**: 3 of 5 checks, no Claude calls. |
 | **Code** | <https://github.com/pajiala99/pramaan> |
 
 Paste a job offer (message or email, plus optional company, website, recruiter email and phone).
@@ -234,6 +234,7 @@ Noto Sans Devanagari, from Google Fonts.
 
 ## Limitations
 
+- **The live demo runs offline.** No API key is set on the server, so it runs 3 of the 5 checks with the fixed playbook and makes no Claude calls. Agent mode (Claude planning the checks, plus the two web-search checks) needs an Anthropic API key, pasted in the app's sidebar or set as `ANTHROPIC_API_KEY` on the server.
 - The known-brand list in `domains.py` is small and curated. Lookalike detection only covers those brands.
 - RDAP coverage varies by TLD. When the registry can't answer, that group is marked *not checked*.
 - Pattern rules are tuned for English/Hinglish Indian job scams.
