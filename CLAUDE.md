@@ -76,5 +76,6 @@ Still to do (owner: the captain, by hand):
 - [ ] Put the video link in the README table at the top.
 - [x] Deployed on Render: <https://pramaan-bqv3.onrender.com> (Blueprint `pramaan`). It does NOT redeploy on push: the service was made from the public repo URL, without Render's GitHub app. After a push that changes the app, open the service in the Render dashboard → Manual Deploy → Deploy latest commit.
 - [ ] Put the live link in the submission form.
+- `.github/workflows/keep-awake.yml` pings the live site every 10 minutes so the free Render server never sleeps while judges may visit. ~720 of Render's 750 free hours a month. Delete it after judging.
 - [ ] Submit at <https://hackathon.homingo.co.in/me> → *Submit project* (text ready in `SUBMISSION.md`).
 - [ ] After saving, open each link once more in a private window.
