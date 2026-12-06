@@ -39,7 +39,17 @@ pytest -q                            # must stay at 68 passed
 streamlit run app.py                 # the earlier UI, http://localhost:8501
 ```
 
-On this Windows machine the venv is at `.venv/` (`.venv/Scripts/python -m pytest -q`).
+Setting up on a new machine (macOS / Linux), Python 3.10 or newer:
+
+```bash
+git clone https://github.com/pajiala99/pramaan.git && cd pramaan   # or: git pull, if already cloned
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest -q                                  # expect 68 passed
+uvicorn web.server:app --port 8000         # open http://localhost:8000/app?sample=1_scam_amazon_wfh
+```
+
+On the Windows PC the venv is at `.venv/` (`.venv/Scripts/python -m pytest -q`).
 
 ## Rules for the rest of the hackathon (deadline: Sun 6 Dec 2026, 11:59 PM IST)
 
@@ -54,28 +64,64 @@ On this Windows machine the venv is at `.venv/` (`.venv/Scripts/python -m pytest
    it must list the AI tools, models and libraries used. Update the test count if tests change.
 6. Commit small, describe what changed and why, and push to `main` (the repo is the submission).
 
-## Status (5 Dec 2026)
+## Status and handoff (6 Dec 2026, afternoon IST)
 
-Done:
-- Agent, 5 tools, rulebook, offline fallback, Streamlit UI, Markdown/JSON export.
-- 68 tests pass locally (Windows, Python 3.13) and in CI.
-- 6 Dec: new frontend in Maryada's style (landing page + app, `web/`), replacing Streamlit as the main UI.
-- All 3 samples give their expected verdict (sample 2 needs internet for RDAP; offline it is
-  *Not enough evidence*, which is by design).
-- README: clone + run steps for macOS/Linux and Windows, a one-minute demo path, and the AI
-  models, tools and libraries used.
-- The repo is public.
-- `requirements.txt` pins the direct dependencies to tested versions. Streamlit has two pins:
-  1.68.0 on Python 3.11+, and 1.65.0 on 3.10, because 1.66 and later need 3.11. Starlette and
-  Uvicorn are split the same way. Don't add FastAPI: it pulls in opentelemetry-api, and 1.46.0 broke
-  FastAPI 0.165 on the Raseed project. Don't unpin before the deadline.
+Everything below is in git. Nothing on the Windows PC is needed to carry on, except the sign-ins
+listed under "Accounts".
 
-Still to do (owner: the captain, by hand):
-- [ ] Record the demo video (script in `SUBMISSION.md`), upload it as *Unlisted* on YouTube or
-      to Loom or Drive with "Anyone with the link", and check it plays in a private window.
-- [ ] Put the video link in the README table at the top.
-- [x] Deployed on Render: <https://pramaan-bqv3.onrender.com> (Blueprint `pramaan`). It does NOT redeploy on push: the service was made from the public repo URL, without Render's GitHub app. After a push that changes the app, open the service in the Render dashboard → Manual Deploy → Deploy latest commit.
-- [ ] Put the live link in the submission form.
-- `.github/workflows/keep-awake.yml` pings the live site every 10 minutes so the free Render server never sleeps while judges may visit. ~720 of Render's 750 free hours a month. Delete it after judging.
-- [ ] Submit at <https://hackathon.homingo.co.in/me> → *Submit project* (text ready in `SUBMISSION.md`).
+### Done
+- Agent, 5 tools, rulebook, offline fallback, Markdown/JSON export. All 3 samples give their
+  expected verdict (sample 2 needs internet for RDAP; offline it is *Not enough evidence*, by design).
+- **New frontend** (6 Dec) in the style of the team's Maryada repo: landing page `/` and app `/app`
+  in `web/`, served by Starlette. Streamlit (`app.py`) is now only a fallback.
+- When an offer has no email address or link, the verdict card says so and lists what to add
+  (recruiter email, the link behind an "Accept" button, company), with an "Add the details" button.
+- 68 tests pass locally and in CI (Python 3.10 and 3.13).
+- README for a stranger: clone and run steps (macOS/Linux and Windows), a one-minute demo path,
+  AI models/tools/libraries, Render deploy, Limitations (incl. "the live demo runs offline").
+- `requirements.txt` pins the direct dependencies. Streamlit, Starlette and Uvicorn each have two
+  pins (newest on Python 3.11+, the last 3.10-compatible release on 3.10). Don't add FastAPI: it
+  pulls in opentelemetry-api, and 1.46.0 broke FastAPI 0.165 on the Raseed project. Don't unpin
+  before the deadline. (`anthropic` itself needs opentelemetry-api; that is fine.)
+
+### Live deployment (Render)
+- URL: <https://pramaan-bqv3.onrender.com> (landing) and <https://pramaan-bqv3.onrender.com/app>.
+  Health: `/api/health`. Runs in **offline mode**: no `ANTHROPIC_API_KEY` is set on Render, on purpose
+  (a key there would be spent by every visitor).
+- Render service `pramaan` (id `srv-dcai840jo6nc73bfsgcg`), created from the Blueprint `render.yaml`,
+  free plan, Python 3.13.7, in the Render workspace "My Workspace" that was signed in on the Windows PC.
+- **It does NOT redeploy on push**: it was created from the public repo URL, without Render's GitHub
+  app. After pushing app changes: Render dashboard → service `pramaan` → Manual Deploy → Deploy latest
+  commit. Last deployed: commit `0bdfe58` (the keep-awake commit after it changes nothing on Render).
+- `.github/workflows/keep-awake.yml` calls `/api/health` every 10 minutes so the free server (sleeps
+  after 15 idle minutes, ~1 min to wake) stays up whenever judges look. GitHub may run it a few
+  minutes late. Pushed at 11b0010; check the repo's Actions tab that scheduled runs appear and pass.
+  Uses ~720 of Render's 750 free hours a month. **Delete it after judging.**
+
+### Accounts and permissions
+- Git pushes come from the GitHub account `Dakshsharr`, a collaborator with push rights on
+  `pajiala99/pramaan`, not admin. So it **cannot** edit the repo's About box (description, Website).
+- Render: signed in on the Windows PC's in-app browser. On another machine, sign in to the same
+  Render account to redeploy.
+
+### Still to do, before Sun 6 Dec 11:59 PM IST
+- [ ] **Hardik (repo owner)**: on the repo page, ⚙️ next to *About*. Website: change
+      `https://pajiala99.github.io` to `https://pramaan-bqv3.onrender.com`. Description: "PRAMAAN:
+      recruitment-scam investigation agent. Claude tool use + 5 tools, a fixed rulebook over cited
+      evidence. Live demo inside. Homingo Hack Days 2026, Agents track." (it still says "Streamlit live trace").
+- [ ] Record the demo video (script in `SUBMISSION.md`, follows the new UI), upload as *Unlisted* on
+      YouTube, or Loom/Drive with "Anyone with the link"; check it plays in a private window.
+- [ ] Put the video link in the README's top table (it still says "link added before the deadline") and push.
+- [ ] **Captain submits** at <https://hackathon.homingo.co.in/me> → *Submit project*: name, summary
+      and links are ready in `SUBMISSION.md`; live link `https://pramaan-bqv3.onrender.com`.
 - [ ] After saving, open each link once more in a private window.
+- [ ] Keploy medals: every teammate must star Keploy from their own Homingo dashboard (1 of 4 done).
+
+### Known gaps, deliberately left
+- Agent mode has never run against the real Anthropic API (no key on the team); it is tested against
+  a mocked Messages API. If someone gets a key: put it in `.env`, run the app in Agent mode on the 3
+  samples, and check the trace shows Claude's calls and the two web-search groups as "checked".
+- Partner credits considered and not used (new work on deadline day): Olostep (web search for the two
+  skipped checks; has its own prize), Crustdata (company data; its code `HOMINGOHACK` is valid only until 6 Dec).
+- The red-flag rules don't catch "acceptance last date" style urgency. It is low severity and would not
+  change any verdict.
