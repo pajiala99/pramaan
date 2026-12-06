@@ -240,4 +240,7 @@ Noto Sans Devanagari, from Google Fonts.
 
 ---
 
+Built by **Team Lightfos** for Homingo Hack Days 2026: Daksh Sharma (captain), Hardik Pajiala,
+Ehsen Fazili and Aahuti Chawla.
+
 **Hardik Pajiala** · [LinkedIn](https://linkedin.com/in/hardik-pajiala) · [Portfolio](https://pajiala99.github.io) · [GitHub](https://github.com/pajiala99)
