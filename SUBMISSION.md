@@ -1,7 +1,8 @@
 # Submitting PRAMAAN to Homingo Hack Days
 
 **Deadline: Sunday 6 Dec 2026, 11:59 PM IST.** You can edit a submission until then, so submit a
-first version early and update it later. In a team, the captain submits.
+first version early and update it later. In a team, the captain submits: for team Lightfos
+(code `HK-P2BFRB`) that is **Daksh Sharma**, signed in with the email he registered with.
 
 Dashboard: <https://hackathon.homingo.co.in/me> → **Submit project**
 

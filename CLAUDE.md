@@ -11,7 +11,8 @@ four verdicts: Likely genuine, Suspicious, Likely scam, Not enough evidence. Wit
 fixed playbook runs the same tools (offline mode).
 
 - Repo (public): <https://github.com/pajiala99/pramaan>, branch `main`, CI runs `pytest` on Python 3.10 and 3.13.
-- Author / team captain: Hardik Pajiala (`pajiala99`). The captain submits.
+- Repo owner: Hardik Pajiala (`pajiala99`). Team **Lightfos** (team code `HK-P2BFRB`, 4 members, Agents track).
+  The Homingo dashboard lists **Daksh Sharma as Captain**, and only the captain can submit.
 - Stack: Python 3.10+, web app on Starlette + Uvicorn (`web/`), the earlier Streamlit UI (`app.py`), Anthropic SDK, tldextract, python-dotenv, pytest.
 - Deployed on Render from `render.yaml` (free plan, offline mode unless `ANTHROPIC_API_KEY` is set there).
 
@@ -105,14 +106,15 @@ listed under "Accounts".
   Render account to redeploy.
 
 ### Still to do, before Sun 6 Dec 11:59 PM IST
-- [ ] **Hardik (repo owner)**: on the repo page, ⚙️ next to *About*. Website: change
-      `https://pajiala99.github.io` to `https://pramaan-bqv3.onrender.com`. Description: "PRAMAAN:
-      recruitment-scam investigation agent. Claude tool use + 5 tools, a fixed rulebook over cited
-      evidence. Live demo inside. Homingo Hack Days 2026, Agents track." (it still says "Streamlit live trace").
+- [x] Repo About box (done 6 Dec from the owner account): Website is now
+      `https://pramaan-bqv3.onrender.com`, the description no longer says Streamlit, topics `starlette` and `render` added.
+- [x] Keep-awake checked 6 Dec: a manual run of `keep-awake.yml` reached `/api/health` and passed.
+      Backup: Hardik's Mac also pings `/api/health` every 5 minutes while it is awake (a launchd agent
+      `com.hardik.pramaan-keepawake`, outside the repo, stops after 22 Dec).
 - [ ] Record the demo video (script in `SUBMISSION.md`, follows the new UI), upload as *Unlisted* on
       YouTube, or Loom/Drive with "Anyone with the link"; check it plays in a private window.
 - [ ] Put the video link in the README's top table (it still says "link added before the deadline") and push.
-- [ ] **Captain submits** at <https://hackathon.homingo.co.in/me> → *Submit project*: name, summary
+- [ ] **Captain (Daksh Sharma) submits** at <https://hackathon.homingo.co.in/me> → *Submit project*: name, summary
       and links are ready in `SUBMISSION.md`; live link `https://pramaan-bqv3.onrender.com`.
 - [ ] After saving, open each link once more in a private window.
 - [ ] Keploy medals: every teammate must star Keploy from their own Homingo dashboard (1 of 4 done).
