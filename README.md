@@ -7,6 +7,7 @@
 | | |
 |---|---|
 | **Demo video** | _link added before the deadline_ |
+| **Pitch deck** | [docs/PRAMAAN-pitch.pdf](docs/PRAMAAN-pitch.pdf) (4 slides: the problem, the solution, how it works, how it's built) |
 | **Live app** | <https://pramaan-bqv3.onrender.com> (free server: the first visit may take about a minute to wake it). It runs in **offline mode**: 3 of 5 checks, no Claude calls. |
 | **Code** | <https://github.com/pajiala99/pramaan> |
 
