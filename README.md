@@ -60,7 +60,7 @@ still work; the two web-search checks are reported as "Needs API key". In Agent 
 paste a key into the sidebar; it is sent with that one investigation and never stored.
 
 ```bash
-pytest -q                     # 67 tests, no API key or internet needed
+pytest -q                     # 68 tests, no API key or internet needed
 streamlit run app.py          # the earlier Streamlit UI still works, on http://localhost:8501
 ```
 
@@ -187,7 +187,7 @@ pramaan/
 ├── samples/                3 cases
 ├── CLAUDE.md               context for AI coding sessions (status, rules, next steps)
 ├── SUBMISSION.md           hackathon submission checklist and demo script
-└── tests/                  67 offline tests (scripted Claude, real SDK on a mocked API, faked network)
+└── tests/                  68 offline tests (scripted Claude, real SDK on a mocked API, faked network)
 ```
 
 ## AI tools, models and libraries
@@ -214,7 +214,7 @@ pramaan/
 | [`streamlit`](https://streamlit.io) | The earlier UI in `app.py` |
 | [`tldextract`](https://pypi.org/project/tldextract/) | Splitting domains with the Public Suffix List (`amaz0n-careers.co.in` → `amaz0n-careers`) |
 | [`python-dotenv`](https://pypi.org/project/python-dotenv/) | Reading settings from `.env` |
-| [`pytest`](https://pytest.org) | The 67 offline tests |
+| [`pytest`](https://pytest.org) | The 68 offline tests |
 
 **Public services** (no key needed): [RDAP](https://about.rdap.org) through `rdap.org` for domain
 registration dates, and a TLS handshake to check HTTPS.

@@ -67,3 +67,14 @@ def test_bad_requests_are_rejected_with_a_message(client):
 def test_budget_is_clamped_and_long_input_is_cut(client):
     msgs = stream(client, {"message": "x" * 50_000, "budget": 999})
     assert msgs[-1]["tool_calls"]["budget"] == 12
+
+
+def test_offer_without_email_or_link_reports_what_could_not_be_checked(client):
+    # The app turns this into "add the recruiter email and the link" instead of a bare verdict.
+    msgs = stream(client, {"message": "Congratulations! You are selected for our internship. "
+                                      "Click the button below to accept your offer by tomorrow."})
+    report = msgs[-1]
+    assert report["verdict"] == "Not enough evidence"
+    assert not report["entities"]["emails"] and not report["entities"]["domains"]
+    status = {g["id"]: g["status"] for g in report["groups"]}
+    assert status["sender_identity"] == status["domain_registry"] == "not checked"

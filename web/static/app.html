@@ -109,6 +109,12 @@ aside.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sag
 .spin{width:14px;height:14px;border:2px solid var(--border-strong);border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .disclaimer{font-size:13px;color:var(--ink3);margin-top:20px}
+
+.missing{margin-top:18px;background:var(--lilac);border:1px solid var(--lilac-line);border-radius:var(--r-ctl);padding:14px 16px;font-size:15px}
+.missing b{display:block;font-weight:600;margin-bottom:4px}
+.missing ul{margin:6px 0 12px;padding-left:20px;color:var(--ink2)}
+.missing li{margin:3px 0}
+.field input.want{border-color:#7A68B8;box-shadow:0 0 0 3px var(--lilac)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink3);margin:-4px 0 14px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 
@@ -263,7 +269,7 @@ function loadSample(id) {
   $('#sampleNote').textContent = 'Sample: ' + s.name;
 }
 function clearAll() {
-  FIELDS.forEach(f => $('#' + f).value = '');
+  FIELDS.forEach(f => { $('#' + f).value = ''; $('#' + f).classList.remove('want'); });
   $('#results').innerHTML = '';
   $('#formErr').textContent = '';
   $('#sampleNote').textContent = 'Or pick a sample offer on the left';
@@ -387,6 +393,16 @@ function renderReport(r) {
   const facts = r.facts || {};
   const riskN = (facts.risk_groups || []).length, trustN = (facts.trust_groups || []).length;
   const modeTxt = r.mode === 'agent' ? 'Agent mode' : 'Offline playbook';
+  const ents = r.entities || {};
+  // Nothing to check the sender or the website against: say what to add instead of a bare "not enough".
+  const noContact = !(ents.emails || []).length && !(ents.domains || []).length;
+  const showHint = noContact && r.verdict !== 'Likely scam';
+  const missing = [
+    ['recruiter_email', "<b style=\"display:inline\">Recruiter email</b>: the sender's full address, from the email header."],
+    ['website', "<b style=\"display:inline\">Company website</b>: the company's site, or the link behind any <i>Accept</i> or <i>Apply</i> button (right-click it, <i>Copy link</i>)."],
+    ...(ents.known_company || $('#company').value.trim() ? [] : [['company', '<b style="display:inline">Company</b>: the full company name.']]),
+  ];
+  const hint = showHint ? `<div class="missing" role="note"><b>The offer has no email address or link, so the sender and website checks couldn't run.</b>Add what you have and investigate again:<ul>${missing.map(([, t]) => `<li>${t}</li>`).join('')}</ul><button class="btn small primary" type="button" id="addDetails">Add the details</button></div>` : '';
 
   const sources = r.groups.map(g => {
     const [st, cls] = groupStatus(g, ev);
@@ -402,11 +418,10 @@ function renderReport(r) {
         <p>${esc(e.summary)}</p>
         ${(e.citations || []).map(citation).join('')}
       </div>`).join('')
-      : `<p class="empty">${g.status.startsWith('skipped') ? 'This check needs Claude with web search. Add an API key and switch to Agent mode.' : g.status === 'check failed' ? 'The check could not run this time. It is not counted as evidence.' : 'Nothing recorded for this source.'}</p>`;
+      : `<p class="empty">${noContact && g.status === 'not checked' && (g.id === 'sender_identity' || g.id === 'domain_registry') ? 'There is no email address or website in the offer, so this could not be checked. Add them in the form above and investigate again.' : g.status.startsWith('skipped') ? 'This check needs Claude with web search. Add an API key and switch to Agent mode.' : g.status === 'check failed' ? 'The check could not run this time. It is not counted as evidence.' : 'Nothing recorded for this source.'}</p>`;
     return `<section class="card groupcard" id="g-${esc(g.id)}"><div class="card-h"><h3>${esc(g.title)}</h3><span class="st ${cls}">${esc(st)}</span><span class="aside">${items.length} item${items.length === 1 ? '' : 's'}</span><span class="q">${esc(g.question)}</span></div><div class="card-b">${body}</div></section>`;
   }).join('');
 
-  const ents = r.entities || {};
   const entRows = [
     ['Company', ents.known_company || (ents.company_candidates || []).join(', ')],
     ['Role', (ents.role_candidates || []).join(', ')],
@@ -424,6 +439,7 @@ function renderReport(r) {
         <div class="v">${esc(r.verdict)}</div>
         <p><b style="color:var(--ink);font-weight:600">${esc(v.short)}</b> ${esc(r.explanation)}</p>
         <div class="chips"><span class="chip mono">${esc(r.rule)}</span><span class="chip">${esc(modeTxt)}</span><span class="chip">Decided by the rulebook, not the AI</span></div>
+        ${hint}
       </div>
       <div class="nums">
         <div><b>${riskN} / ${r.all_groups}</b><span>risk sources</span></div>
@@ -449,6 +465,12 @@ function renderReport(r) {
     <p class="disclaimer">${esc(r.disclaimer)}</p>`;
 
   document.querySelectorAll('.sources button').forEach(b => b.onclick = () => document.getElementById('g-' + b.dataset.g).scrollIntoView({behavior: 'smooth', block: 'start'}));
+  if (showHint) $('#addDetails').onclick = () => {
+    const fields = missing.map(([id]) => $('#' + id));
+    fields.forEach(f => { f.classList.add('want'); f.addEventListener('input', () => f.classList.remove('want'), {once: true}); });
+    fields[0].scrollIntoView({behavior: 'smooth', block: 'center'});
+    fields[0].focus({preventScroll: true});
+  };
   document.querySelector('.verdict').scrollIntoView({behavior: 'smooth', block: 'start'});
   $('#dlMd').onclick = () => download('pramaan_report.md', r.markdown, 'text/markdown');
   $('#dlJson').onclick = () => { const {markdown, disclaimer, type, groups, all_groups, ...rest} = r; download('pramaan_report.json', JSON.stringify(rest, null, 2), 'application/json'); };

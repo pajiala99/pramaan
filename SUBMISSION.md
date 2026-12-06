@@ -23,7 +23,7 @@ whether the job is on the company's official careers page, and public scam repor
 phone, email or UPI ID. Every finding becomes an evidence item with a citation, and a fixed
 rulebook, not the LLM, gives the verdict: Likely genuine, Suspicious, Likely scam or Not enough
 evidence. "Likely scam" needs evidence from two independent sources. It works offline without an
-API key using a fixed playbook, resists prompt injection in the offer, and has 67 offline tests.
+API key using a fixed playbook, resists prompt injection in the offer, and has 68 offline tests.
 ```
 
 **Repository link**
@@ -46,7 +46,7 @@ It's on Render's free plan. The free plan sleeps when idle, so open it a minute 
 
 - [x] Repository is public: <https://github.com/pajiala99/pramaan>
 - [x] README covers what it does, how to install and run it, and the AI tools, models and libraries used
-- [x] Tests pass (67) and CI is green
+- [x] Tests pass (68) and CI is green
 - [ ] Repo opens in a **private / incognito window** without signing in
 - [ ] Demo video recorded from a clean start (script below)
 - [ ] Video plays in a **private window** (YouTube: *Unlisted*, not *Private*; Drive: *Anyone with the link*)
@@ -70,7 +70,7 @@ other tabs and notifications. Use 1080p and zoom the browser to about 125%.
 | 1:35 | Sidebar → *Early-stage startup internship* → *Suspicious* | "Risky but not proven: no money asked, so it is *Suspicious*, not *Scam*." |
 | 1:55 | Sidebar → *Infosys campus offer* → *Likely genuine* | "Official domain, registered for decades, no asks. Two trust sources give *Likely genuine*." |
 | 2:10 | (If you have a key) switch to **Agent** mode, run sample 1, show the Claude lines and web-search citations in the trace | "With a key, Claude Opus 5.5 plans the calls and searches the web for the careers page and complaints. Only URLs the search really returned are accepted." |
-| 2:35 | **Export** card, then `pytest -q` in the terminal: 67 passed | "Reports export as Markdown or JSON. 67 tests run without a key or internet, including a prompt-injection attempt." |
+| 2:35 | **Export** card, then `pytest -q` in the terminal: 68 passed | "Reports export as Markdown or JSON. 68 tests run without a key or internet, including a prompt-injection attempt." |
 
 Tips: record with OBS, the Windows Game Bar (Win+Alt+R) or Loom. Rehearse once. If a take goes
 wrong, restart from the clean start rather than editing.

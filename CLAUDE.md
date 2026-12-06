@@ -27,7 +27,7 @@ fixed playbook runs the same tools (offline mode).
 | `pramaan/verdict_rules.py` | The rulebook R1 to R4 (two independent sources needed for "Likely scam") |
 | `pramaan/investigate.py` | Wiring: runner + tools + playbook + rules → `Report` |
 | `samples/` | 3 demo cases (scam / genuine / ambiguous) |
-| `tests/` | 67 offline tests (scripted Claude, real SDK against a mocked API, faked network) |
+| `tests/` | 68 offline tests (scripted Claude, real SDK against a mocked API, faked network) |
 | `SUBMISSION.md` | Submission checklist, form text, demo-video script |
 
 ## Commands
@@ -35,7 +35,7 @@ fixed playbook runs the same tools (offline mode).
 ```bash
 pip install -r requirements.txt
 uvicorn web.server:app --port 8000   # http://localhost:8000 and /app
-pytest -q                            # must stay at 67 passed
+pytest -q                            # must stay at 68 passed
 streamlit run app.py                 # the earlier UI, http://localhost:8501
 ```
 
@@ -58,7 +58,7 @@ On this Windows machine the venv is at `.venv/` (`.venv/Scripts/python -m pytest
 
 Done:
 - Agent, 5 tools, rulebook, offline fallback, Streamlit UI, Markdown/JSON export.
-- 67 tests pass locally (Windows, Python 3.13) and in CI.
+- 68 tests pass locally (Windows, Python 3.13) and in CI.
 - 6 Dec: new frontend in Maryada's style (landing page + app, `web/`), replacing Streamlit as the main UI.
 - All 3 samples give their expected verdict (sample 2 needs internet for RDAP; offline it is
   *Not enough evidence*, which is by design).
